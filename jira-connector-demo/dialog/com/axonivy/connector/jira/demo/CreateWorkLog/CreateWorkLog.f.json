@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/form.json",
+  "config": {
+    "renderer": "JSF",
+    "title": "CreateWorkLog",
+    "type": "FORM"
+  },
+  "components": [
+    {
+      "cid": "panel1",
+      "type": "Panel",
+      "config": {
+        "label": "Create Jira Issue Work Log",
+        "components": [
+          {
+            "cid": "input2",
+            "type": "Input",
+            "config": {
+              "id": "issueKey",
+              "label": "Issue Key",
+              "value": "#{data.issueKey}"
+            }
+          },
+          {
+            "cid": "input3",
+            "type": "Input",
+            "config": {
+              "id": "timeSpent",
+              "label": "Time Spent in seconds",
+              "value": "#{data.workLog.timeSpentSeconds}"
+            }
+          },
+          {
+            "cid": "layout4",
+            "type": "Layout",
+            "config": {
+              "type": "FLEX",
+              "justifyContent": "END",
+              "components": [
+                {
+                  "cid": "button5",
+                  "type": "Button",
+                  "config": {
+                    "action": "#{ivyWorkflowView.cancel()}",
+                    "name": "Cancel",
+                    "processOnlySelf": true,
+                    "style": "FLAT",
+                    "type": "BUTTON",
+                    "variant": "SECONDARY"
+                  }
+                },
+                {
+                  "cid": "button6",
+                  "type": "Button",
+                  "config": {
+                    "action": "#{logic.close}",
+                    "icon": "ti ti-check",
+                    "name": "Proceed",
+                    "type": "SUBMIT"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
