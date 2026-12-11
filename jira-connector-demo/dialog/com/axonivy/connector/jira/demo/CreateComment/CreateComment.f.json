@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/form.json",
+  "config": {
+    "renderer": "JSF",
+    "title": "CreateComment",
+    "type": "FORM"
+  },
+  "components": [
+    {
+      "cid": "panel1",
+      "type": "Panel",
+      "config": {
+        "label": "Create Comment",
+        "components": [
+          {
+            "cid": "input2",
+            "type": "Input",
+            "config": {
+              "id": "key",
+              "label": "Key",
+              "value": "#{data.key}"
+            }
+          },
+          {
+            "cid": "textarea3",
+            "type": "Textarea",
+            "config": {
+              "id": "comment",
+              "label": "Comment",
+              "value": "#{data.comment}"
+            }
+          },
+          {
+            "cid": "layout4",
+            "type": "Layout",
+            "config": {
+              "type": "FLEX",
+              "justifyContent": "END",
+              "components": [
+                {
+                  "cid": "button5",
+                  "type": "Button",
+                  "config": {
+                    "action": "#{ivyWorkflowView.cancel()}",
+                    "name": "Cancel",
+                    "processOnlySelf": true,
+                    "style": "FLAT",
+                    "type": "BUTTON",
+                    "variant": "SECONDARY"
+                  }
+                },
+                {
+                  "cid": "button6",
+                  "type": "Button",
+                  "config": {
+                    "action": "#{logic.close}",
+                    "icon": "ti ti-check",
+                    "name": "Proceed",
+                    "type": "SUBMIT"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

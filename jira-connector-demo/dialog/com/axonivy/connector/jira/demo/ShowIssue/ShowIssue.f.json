@@ -1,0 +1,81 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/form.json",
+  "config" : {
+    "title" : "ShowIssue"
+  },
+  "components" : [ {
+    "cid" : "panel19",
+    "type" : "Panel",
+    "config" : {
+      "components" : [ {
+        "cid" : "input20",
+        "type" : "Input",
+        "config" : {
+          "id" : "key",
+          "label" : "Key",
+          "value" : "#{data.issueParent.key}"
+        }
+      }, {
+        "cid" : "input21",
+        "type" : "Input",
+        "config" : {
+          "id" : "summary",
+          "label" : "Summary",
+          "value" : "#{data.issueParent.fields.summary}"
+        }
+      }, {
+        "cid" : "input22",
+        "type" : "Input",
+        "config" : {
+          "id" : "status",
+          "label" : "Status",
+          "value" : "#{data.issueParent.fields.status.name}"
+        }
+      }, {
+        "cid" : "textarea23",
+        "type" : "Textarea",
+        "config" : {
+          "id" : "description",
+          "label" : "Description",
+          "value" : "#{data.issueParent.fields.description}"
+        }
+      }, {
+        "cid" : "textarea24",
+        "type" : "Textarea",
+        "config" : {
+          "id" : "latestComment",
+          "label" : "Latest comment",
+          "value" : "#{data.issueParent.fields.commentList.getLatestComment().body}"
+        }
+      }, {
+        "cid" : "layout25",
+        "type" : "Layout",
+        "config" : {
+          "components" : [ {
+            "cid" : "button26",
+            "type" : "Button",
+            "config" : {
+              "name" : "Cancel",
+              "action" : "#{ivyWorkflowView.cancel()}",
+              "variant" : "SECONDARY",
+              "style" : "FLAT",
+              "processOnlySelf" : true
+            }
+          }, {
+            "cid" : "button27",
+            "type" : "Button",
+            "config" : {
+              "name" : "Proceed",
+              "action" : "#{logic.close}",
+              "type" : "SUBMIT",
+              "icon" : "ti ti-check"
+            }
+          } ],
+          "type" : "FLEX",
+          "justifyContent" : "END"
+        }
+      } ],
+      "label" : "Show Issue"
+    }
+  } ]
+}
