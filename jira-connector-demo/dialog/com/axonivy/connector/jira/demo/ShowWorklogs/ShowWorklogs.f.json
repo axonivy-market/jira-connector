@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/form.json",
+  "config": {
+    "renderer": "JSF",
+    "title": "ShowWorklogs",
+    "type": "FORM"
+  },
+  "components": [
+    {
+      "cid": "panel7",
+      "type": "Panel",
+      "config": {
+        "label": "Jira Issue Work logs",
+        "components": [
+          {
+            "cid": "datatable2",
+            "type": "DataTable",
+            "config": {
+              "value": "#{data.issueWorkLogs.worklogs}",
+              "components": [
+                {
+                  "cid": "datatablecolumn3",
+                  "type": "DataTableColumn",
+                  "config": {
+                    "header": "ID",
+                    "value": "#{currentRow.id}"
+                  }
+                },
+                {
+                  "cid": "datatablecolumn4",
+                  "type": "DataTableColumn",
+                  "config": {
+                    "header": "Time spent in seconds",
+                    "value": "#{currentRow.timeSpentSeconds}"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "cid": "layout5",
+            "type": "Layout",
+            "config": {
+              "type": "FLEX",
+              "justifyContent": "END",
+              "components": [
+                {
+                  "cid": "button6",
+                  "type": "Button",
+                  "config": {
+                    "action": "#{ivyWorkflowView.cancel()}",
+                    "name": "Cancel",
+                    "processOnlySelf": true,
+                    "style": "FLAT",
+                    "type": "BUTTON",
+                    "variant": "SECONDARY"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
