@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/form.json",
+  "config": {
+    "renderer": "JSF",
+    "title": "CreateIssue",
+    "type": "FORM"
+  },
+  "components": [
+    {
+      "cid": "panel1",
+      "type": "Panel",
+      "config": {
+        "label": "Create Jira Issue",
+        "components": [
+          {
+            "cid": "input2",
+            "type": "Input",
+            "config": {
+              "id": "projKey",
+              "label": "Project Key",
+              "value": "#{data.issueParent.fields.project.projKey}"
+            }
+          },
+          {
+            "cid": "input3",
+            "type": "Input",
+            "config": {
+              "id": "type",
+              "label": "Type",
+              "value": "#{data.issueParent.fields.issuetype.name}"
+            }
+          },
+          {
+            "cid": "input4",
+            "type": "Input",
+            "config": {
+              "id": "summary",
+              "label": "Summary",
+              "value": "#{data.issueParent.fields.summary}"
+            }
+          },
+          {
+            "cid": "textarea5",
+            "type": "Textarea",
+            "config": {
+              "id": "description",
+              "label": "Description",
+              "value": "#{data.issueParent.fields.description}"
+            }
+          },
+          {
+            "cid": "layout6",
+            "type": "Layout",
+            "config": {
+              "type": "FLEX",
+              "justifyContent": "END",
+              "components": [
+                {
+                  "cid": "button7",
+                  "type": "Button",
+                  "config": {
+                    "action": "#{ivyWorkflowView.cancel()}",
+                    "name": "Cancel",
+                    "processOnlySelf": true,
+                    "style": "FLAT",
+                    "type": "BUTTON",
+                    "variant": "SECONDARY"
+                  }
+                },
+                {
+                  "cid": "button8",
+                  "type": "Button",
+                  "config": {
+                    "action": "#{logic.close}",
+                    "icon": "ti ti-check",
+                    "name": "Proceed",
+                    "type": "SUBMIT"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
